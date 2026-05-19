@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OlyLife THz Tera-P90 | 世界最先端の理学療法機器</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600;700&family=Shippori+Mincho:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a96e;
+    --gold-light: #e8d5a3;
+    --gold-dark: #8a6830;
+    --deep: #0a0d12;
+    --dark: #111520;
+    --mid: #1c2235;
+    --text: #e8e4dc;
+    --text-muted: #9a9488;
+    --accent: #4a9eff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  img { background: transparent; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--text);
+    font-family: 'Noto Serif JP', serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(201,169,110,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(74,158,255,0.06) 0%, transparent 50%),
+      radial-gradient(ellipse 60% 80% at 20% 50%, rgba(10,13,18,0) 0%, transparent 70%),
+      linear-gradient(170deg, #060810 0%, #0e1425 40%, #0a0d12 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,169,110,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,169,110,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black, transparent);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    animation: pulse-orb 8s ease-in-out infinite;
+  }
+  .hero-orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+    bottom: -100px; left: 50%; transform: translateX(-50%);
+    animation-delay: 0s;
+  }
+  .hero-orb-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(74,158,255,0.08) 0%, transparent 70%);
+    top: 10%; right: 10%;
+    animation-delay: 3s;
+  }
+
+  @keyframes pulse-orb {
+    0%, 100% { opacity: 0.6; transform: scale(1) translateX(-50%); }
+    50% { opacity: 1; transform: scale(1.1) translateX(-50%); }
+  }
+  .hero-orb-2 { animation: pulse-orb2 10s ease-in-out infinite; }
+  @keyframes pulse-orb2 {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.8; transform: scale(1.15); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 2rem;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fade-up 1s 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(2.8rem, 8vw, 6rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fade-up 1s 0.6s forwards;
+  }
+
+  .hero-title .line-gold {
+    display: block;
+    background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-title .line-white {
+    display: block;
+    color: var(--text);
+    font-weight: 300;
+    font-size: 0.65em;
+    letter-spacing: 0.05em;
+    margin-top: 0.3em;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0;
+    animation: fade-up 1s 0.9s forwards;
+  }
+
+  .hero-cta {
+    opacity: 0;
+    animation: fade-up 1s 1.2s forwards;
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+    color: var(--deep);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 1rem 2.5rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+    letter-spacing: 0.1em;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(201,169,110,0.4);
+  }
+
+  .btn-secondary {
+    border: 1px solid rgba(201,169,110,0.4);
+    color: var(--gold);
+    font-family: 'Noto Serif JP', serif;
+    font-size: 1rem;
+    padding: 1rem 2.5rem;
+    background: transparent;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    transition: all 0.3s;
+    letter-spacing: 0.1em;
+  }
+  .btn-secondary:hover {
+    background: rgba(201,169,110,0.08);
+    border-color: var(--gold);
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0;
+    animation: fade-up 1s 2s forwards;
+  }
+  .hero-scroll span {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px;
+    height: 50px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scroll-anim 2s ease-in-out infinite;
+  }
+  @keyframes scroll-anim {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  .hero-product-img {
+    position: absolute;
+    bottom: 0;
+    right: 5%;
+    width: 380px;
+    opacity: 0;
+    animation: fade-up-img 1.2s 1.5s forwards;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .hero-product-img img {
+    width: 100%;
+    display: block;
+    background: transparent;
+    filter:
+      drop-shadow(0 30px 80px rgba(201,169,110,0.25))
+      drop-shadow(0 0 120px rgba(74,158,255,0.1));
+  }
+  .device-img-wrap.hidden { display: none; }
+  .hero-product-img.hidden { display: none; }
+
+  @keyframes fade-up-img {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 0.9; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    .hero-product-img { display: none; }
+  }
+
+  /* ─── TECH BADGE ─── */
+  .tech-bar {
+    background: var(--mid);
+    border-top: 1px solid rgba(201,169,110,0.15);
+    border-bottom: 1px solid rgba(201,169,110,0.15);
+    padding: 1.2rem 2rem;
+    overflow: hidden;
+  }
+  .tech-bar-inner {
+    display: flex;
+    gap: 4rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .tech-bar-inner span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.35em;
+    color: var(--gold);
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTIONS ─── */
+  section { padding: 7rem 2rem; }
+
+  .container { max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em {
+    font-style: italic;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15em;
+  }
+
+  /* ─── TECH SECTION ─── */
+  .tech-section {
+    background: var(--dark);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tech-section::before {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(ellipse at right top, rgba(74,158,255,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .tech-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .tech-visual {
+    position: relative;
+  }
+
+  .tech-device {
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .device-img-wrap {
+    position: relative;
+    width: 85%;
+  }
+
+  .device-img-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(201,169,110,0.12) 0%, transparent 70%);
+    animation: pulse-orb-img 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-orb-img {
+    0%, 100% { opacity: 0.5; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  .device-img-wrap img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    position: relative;
+    z-index: 1;
+    filter: drop-shadow(0 20px 60px rgba(201,169,110,0.2)) drop-shadow(0 0 80px rgba(0,0,0,0.6));
+    transition: transform 0.5s ease;
+  }
+
+  .device-img-wrap:hover img {
+    transform: scale(1.03) translateY(-4px);
+  }
+
+  .device-badge {
+    position: absolute;
+    bottom: -1rem;
+    right: -1rem;
+    z-index: 2;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    color: var(--deep);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 1rem;
+    clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+  }
+
+  .tech-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .tech-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: rgba(201,169,110,0.04);
+    border: 1px solid rgba(201,169,110,0.1);
+    border-left: 3px solid var(--gold);
+    transition: all 0.3s;
+  }
+  .tech-item:hover {
+    background: rgba(201,169,110,0.08);
+    transform: translateX(4px);
+  }
+  .tech-item-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    margin-top: 0.2rem;
+  }
+  .tech-item-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 0.3rem;
+  }
+  .tech-item-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  /* ─── BENEFITS ─── */
+  .benefits-section {
+    background: var(--deep);
+    position: relative;
+  }
+
+  .benefits-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .benefit-card {
+    background: linear-gradient(145deg, var(--mid), var(--dark));
+    border: 1px solid rgba(201,169,110,0.12);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .benefit-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+
+  .benefit-card:hover::before { transform: translateX(0); }
+  .benefit-card:hover {
+    border-color: rgba(201,169,110,0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.3);
+  }
+
+  .benefit-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: rgba(201,169,110,0.15);
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    line-height: 1;
+  }
+
+  .benefit-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .benefit-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .benefit-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  /* ─── HOW TO USE ─── */
+  .usage-section {
+    background: var(--dark);
+  }
+
+  .usage-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step {
+    display: flex;
+    gap: 2rem;
+    position: relative;
+  }
+
+  .step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1.1rem;
+    top: 3.5rem;
+    bottom: -1rem;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--gold);
+    background: rgba(201,169,110,0.1);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 50%;
+    width: 2.2rem;
+    height: 2.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .step-body {
+    padding-bottom: 2.5rem;
+  }
+
+  .step-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  .spec-box {
+    background: rgba(201,169,110,0.04);
+    border: 1px solid rgba(201,169,110,0.15);
+    padding: 2.5rem;
+  }
+
+  .spec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .spec-row:last-child { border-bottom: none; }
+
+  .spec-key {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+  }
+  .spec-val {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    text-align: right;
+  }
+
+  /* ─── VOICE ─── */
+  .voice-section {
+    background: var(--deep);
+  }
+
+  .voice-header {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .voice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .voice-card {
+    background: var(--mid);
+    border: 1px solid rgba(201,169,110,0.1);
+    padding: 2rem;
+    position: relative;
+    transition: all 0.3s;
+  }
+  .voice-card:hover {
+    border-color: rgba(201,169,110,0.25);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  }
+
+  .voice-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4rem;
+    color: rgba(201,169,110,0.2);
+    line-height: 1;
+    margin-bottom: -1rem;
+  }
+
+  .voice-text {
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.85;
+    margin-bottom: 1.5rem;
+  }
+
+  .voice-author {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .voice-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .voice-name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+  }
+  .voice-meta {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  .voice-stars {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.8rem;
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    background: var(--dark);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 50%, rgba(201,169,110,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Shippori Mincho', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    line-height: 1.8;
+  }
+
+  .cta-note {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 1.5rem auto;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--deep);
+    border-top: 1px solid rgba(201,169,110,0.1);
+    padding: 3rem 2rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .footer-note {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* ─── FLOATING NAV ─── */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,13,18,0);
+    border-bottom: 1px solid rgba(201,169,110,0);
+    transition: all 0.4s;
+  }
+
+  .nav.scrolled {
+    background: rgba(10,13,18,0.95);
+    border-bottom-color: rgba(201,169,110,0.15);
+    backdrop-filter: blur(10px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 300;
+    letter-spacing: 0.25em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    font-size: 0.8rem;
+    padding: 0.6rem 1.5rem;
+    background: transparent;
+    border: 1px solid rgba(201,169,110,0.4);
+    color: var(--gold);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    transition: all 0.3s;
+  }
+  .nav-cta:hover {
+    background: rgba(201,169,110,0.1);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .tech-grid, .usage-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .benefits-grid, .voice-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero-content { padding: 1.5rem; }
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a class="nav-logo" href="#">OlyLife</a>
+  <ul class="nav-links">
+    <li><a href="#technology">テクノロジー</a></li>
+    <li><a href="#benefits">効果</a></li>
+    <li><a href="#how-to">使い方</a></li>
+    <li><a href="#voice">体験談</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">お問い合わせ</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+
+  <div class="hero-content">
+    <p class="hero-eyebrow">World's Most Advanced Physiotherapy Device</p>
+    <h1 class="hero-title">
+      <span class="line-gold">THz Tera-P90</span>
+      <span class="line-white">毎日30分で、体が変わる</span>
+    </h1>
+    <p class="hero-sub">
+      テラヘルツ波 × パルス電磁場（PEMF）× 生体電流アプローチ。<br>
+      世界最先端の3つの技術を融合した理学療法機器が、<br>
+      ご自宅で本格的なリハビリを実現します。
+    </p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">無料体験を予約する</a>
+      <a href="#technology" class="btn-secondary">詳しく見る</a>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+
+  <div class="hero-product-img">
+    <img
+      src="https://content.app-sources.com/s/032334343331219011/uploads/Products/olylife-tera-p90-8483695.webp"
+      alt="OlyLife THz Tera-P90"
+    />
+  </div>
+</section>
+
+<!-- TECH BAR -->
+<div class="tech-bar">
+  <div class="tech-bar-inner">
+    <span>Terahertz Technology</span>
+    <span>・</span>
+    <span>PEMF Pulse Electromagnetic Field</span>
+    <span>・</span>
+    <span>Biocurrent Therapy</span>
+    <span>・</span>
+    <span>Foot Reflexology</span>
+    <span>・</span>
+    <span>Terahertz Technology</span>
+    <span>・</span>
+    <span>PEMF Pulse Electromagnetic Field</span>
+    <span>・</span>
+    <span>Biocurrent Therapy</span>
+    <span>・</span>
+    <span>Foot Reflexology</span>
+    <span>・</span>
+  </div>
+</div>
+
+<!-- TECHNOLOGY -->
+<section class="tech-section" id="technology">
+  <div class="container">
+    <div class="tech-grid">
+      <div class="tech-visual reveal">
+        <div class="tech-device">
+          <div class="device-img-wrap">
+            <img
+              src="https://content.app-sources.com/s/032334343331219011/uploads/Products/olylife-tera-p90-8483695.webp"
+              alt="OlyLife THz Tera-P90 本体"
+              loading="lazy"
+            />
+            <div class="device-badge">THz Tera-P90</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tech-content reveal reveal-delay-2">
+        <span class="section-label">Technology</span>
+        <h2 class="section-title">3つの先端技術が<br><em>融合</em>した理学療法機器</h2>
+        <ul class="tech-list">
+          <li class="tech-item">
+            <div class="tech-item-icon">⚡</div>
+            <div>
+              <div class="tech-item-title">テラヘルツ波（THz）</div>
+              <div class="tech-item-desc">8〜1,000μmの広範な波長範囲に対応。細胞レベルで深部まで働きかけ、代謝促進・血液循環の改善をサポートします。</div>
+            </div>
+          </li>
+          <li class="tech-item">
+            <div class="tech-item-icon">🌐</div>
+            <div>
+              <div class="tech-item-title">PEMF（パルス電磁場療法）</div>
+              <div class="tech-item-desc">地球の電磁場を再現したPEMFは「健康の第5の要素」とも呼ばれ、宇宙飛行士のリハビリにも採用されている技術です。</div>
+            </div>
+          </li>
+          <li class="tech-item">
+            <div class="tech-item-icon">💫</div>
+            <div>
+              <div class="tech-item-title">生体電流アプローチ × 足裏反射区</div>
+              <div class="tech-item-desc">両足を乗せると生体電流を感知して起動。足裏の経絡・ツボを通じて、全身の気・血・水の巡りを整えます。</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="benefits-section" id="benefits">
+  <div class="container">
+    <div class="benefits-header reveal">
+      <span class="section-label">Benefits</span>
+      <h2 class="section-title">こんな方に<em>喜ばれています</em></h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="benefits-grid">
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-num">01</div>
+        <span class="benefit-icon">🌸</span>
+        <div class="benefit-title">冷え性・むくみ</div>
+        <div class="benefit-desc">血液循環を促進し、手足の冷えやむくみを改善。靴下なしで眠れるようになったという声も多数。</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-num">02</div>
+        <span class="benefit-icon">😴</span>
+        <div class="benefit-title">睡眠の質の改善</div>
+        <div class="benefit-desc">15分の使用で眠くなるほどリラックス効果を実感。深い眠りで翌朝のスッキリ感が違います。</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-num">03</div>
+        <span class="benefit-icon">💪</span>
+        <div class="benefit-title">関節・筋肉の痛み</div>
+        <div class="benefit-desc">関節痛・筋肉痛の緩和に。けがの回復促進や、リハビリの補助としても活用されています。</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-num">04</div>
+        <span class="benefit-icon">⚖️</span>
+        <div class="benefit-title">体重管理・代謝改善</div>
+        <div class="benefit-desc">細胞の活性化と代謝改善により、健康的な体重管理をサポートします。</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-num">05</div>
+        <span class="benefit-icon">🧠</span>
+        <div class="benefit-title">免疫・自律神経のバランス</div>
+        <div class="benefit-desc">免疫反応のバランスを整え、慢性疾患のリスク軽減や全身の健康維持をサポートします。</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-num">06</div>
+        <span class="benefit-icon">🌿</span>
+        <div class="benefit-title">便通・内臓機能の改善</div>
+        <div class="benefit-desc">腸の働きを整え、便通の改善や臓器機能のサポートにも効果が期待されています。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="usage-section" id="how-to">
+  <div class="container">
+    <div class="usage-grid">
+      <div class="reveal">
+        <span class="section-label">How to Use</span>
+        <h2 class="section-title">たった<em>30分</em>、<br>素足で乗るだけ</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">電源を入れる</div>
+              <div class="step-desc">操作パネルの電源を入れると、スタンバイインジケーターが点灯します。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">素足で乗る</div>
+              <div class="step-desc">裸足の状態で両足をエネルギーボードに乗せると、生体電流を感知して自動起動します。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">30分リラックス</div>
+              <div class="step-desc">複数のプログラムが自動で切り替わりながら全身に働きかけます。使用中は何もしなくてOK。</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">毎日続けることで効果が定着</div>
+              <div class="step-desc">毎日の使用で体感が積み重なります。お灸10回・マッサージ30回分相当の効果が期待できます。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="spec-box reveal reveal-delay-2">
+        <div class="spec-title">Specifications</div>
+        <div class="spec-row">
+          <div class="spec-key">モデル名</div>
+          <div class="spec-val">THz Tera-P90</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">波長範囲</div>
+          <div class="spec-val">8〜1,000μm</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">高周波技術</div>
+          <div class="spec-val">1MHz</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">使用時間</div>
+          <div class="spec-val">1回30分</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">対象</div>
+          <div class="spec-val">お子様〜高齢者まで</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">使用感</div>
+          <div class="spec-val">振動・電流なし（非温熱）</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">購入方法</div>
+          <div class="spec-val">正規販売代理店のみ</div>
+        </div>
+        <div class="spec-row">
+          <div class="spec-key">ブランド</div>
+          <div class="spec-val">OlyLife International</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICE -->
+<section class="voice-section" id="voice">
+  <div class="container">
+    <div class="voice-header reveal">
+      <span class="section-label">Testimonials</span>
+      <h2 class="section-title">感動の声が<em>続々と</em>届いています</h2>
+      <div class="divider"></div>
+    </div>
+
+    <div class="voice-grid">
+      <div class="voice-card reveal reveal-delay-1">
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-quote">"</div>
+        <div class="voice-text">冷え性で夏でも靴下なしでは眠れなかったのに、P90を使い始めてから靴下を履かずに寝られるようになりました。冬に向けて嬉しい味方です！</div>
+        <div class="voice-author">
+          <div class="voice-avatar">K</div>
+          <div>
+            <div class="voice-name">K.S. 様</div>
+            <div class="voice-meta">40代 女性 / デスクワーク</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card reveal reveal-delay-2">
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-quote">"</div>
+        <div class="voice-text">睡眠障害があってなかなか眠れなかったのですが、今では15分使用するだけで眠くなるほど。毎日の睡眠の質がどんどん改善されています。</div>
+        <div class="voice-author">
+          <div class="voice-avatar">T</div>
+          <div>
+            <div class="voice-name">T.M. 様</div>
+            <div class="voice-meta">50代 男性 / 会社員</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="voice-card reveal reveal-delay-3">
+        <div class="voice-stars">★★★★★</div>
+        <div class="voice-quote">"</div>
+        <div class="voice-text">足を捻って大きく腫れていましたが、1回の使用でも腫れとむくみの改善が見られました。リハビリと併用することで、より早く回復できたと思います。</div>
+        <div class="voice-author">
+          <div class="voice-avatar">A</div>
+          <div>
+            <div class="voice-name">A.Y. 様</div>
+            <div class="voice-meta">30代 女性 / スポーツ愛好家</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="reveal">
+      <span class="section-label">Contact</span>
+      <h2 class="cta-title">まずは体験してみませんか？</h2>
+      <div class="divider"></div>
+      <p class="cta-sub">
+        P90の効果を実際に感じていただくための<br>
+        <strong>無料体験</strong>を受け付けています。<br>
+        お気軽にお問い合わせください。
+      </p>
+      <a href="mailto:info@example.com" class="btn-primary">無料体験を予約する</a>
+      <p class="cta-note">※ 体験のご予約はお電話・メール・LINEにて承っております</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">OlyLife THz Tera-P90</div>
+  <div class="divider"></div>
+  <p class="footer-note">
+    ※ 本製品は理学療法機器です。病気の治療を目的としたものではありません。<br>
+    記載の体験・効果はあくまでも個人の感想であり、すべての方に同様の効果を保証するものではありません。<br>
+    ご購入はOlyLife正規販売代理店よりお願いいたします。
+  </p>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // 画像読み込み失敗時は要素ごと非表示にする
+  document.querySelectorAll('img').forEach(img => {
+    img.addEventListener('error', () => {
+      const wrap = img.closest('.hero-product-img, .device-img-wrap');
+      if (wrap) wrap.classList.add('hidden');
+      else img.style.display = 'none';
+    });
+  });
+</script>
+</body>
+</html>
